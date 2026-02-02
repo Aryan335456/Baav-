@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For My Valentine ❤️</title>
+
+<style>
+body {
+  margin: 0;
+  height: 100vh;
+  background: linear-gradient(135deg, #ff758c, #ff7eb3);
+  font-family: 'Segoe UI', sans-serif;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  color: white;
+  overflow: hidden;
+}
+
+.container {
+  text-align: center;
+  padding: 20px;
+  max-width: 700px;
+}
+
+h1 {
+  font-size: 2.5em;
+}
+
+button {
+  padding: 15px 30px;
+  font-size: 18px;
+  border: none;
+  border-radius: 30px;
+  cursor: pointer;
+  margin: 10px;
+}
+
+#yesBtn {
+  background: white;
+  color: #ff4d6d;
+}
+
+#noBtn {
+  background: #ff4d6d;
+  color: white;
+  position: absolute;
+}
+
+.hidden {
+  display: none;
+}
+
+.memories {
+  margin-top: 25px;
+  background: rgba(255,255,255,0.2);
+  padding: 20px;
+  border-radius: 20px;
+}
+</style>
+</head>
+
+<body>
+
+<!-- QUESTION PAGE -->
+<div class="container" id="question">
+  <h1>Do you love me? 💕</h1>
+  <button id="yesBtn">Yes 😘</button>
+  <button id="noBtn">No 🙃</button>
+</div>
+
+<!-- PROPOSAL PAGE -->
+<div class="container hidden" id="proposal">
+  <h1>I knew it… 🥹❤️</h1>
+
+  <p id="loveText" style="font-size: 1.3em; line-height: 1.6;">
+    Even from miles away,<br>
+    you somehow became my closest place 🫶<br><br>
+
+    From our random late-night talks,<br>
+    to missing each other a little too much,<br>
+    to that one time you tried strawberry cheesecake…<br>
+    <em>and absolutely hated it</em> 😭🍓<br><br>
+
+    But I still loved watching your face while you pretended it was “fine” 💀💞<br><br>
+
+    Loving you has been my favorite story.<br>
+    Every memory, every laugh, every silly moment—<br>
+    I want all of them with you.
+  </p>
+
+  <h2>So tell me… 🥺</h2>
+  <h1>Will you be my Valentine? 💍❤️</h1>
+
+  <div class="memories">
+    <h3>Our Little Forever 💌</h3>
+    <p>📞 Calls that never felt long enough</p>
+    <p>😂 Inside jokes no one else understands</p>
+    <p>🍰 The strawberry cheesecake incident</p>
+    <p>✈️ The day distance disappears</p>
+    <br>
+    <p><strong>I choose you. Always.</strong></p>
+  </div>
+</div>
+
+<script>
+const noBtn = document.getElementById("noBtn");
+const yesBtn = document.getElementById("yesBtn");
+const question = document.getElementById("question");
+const proposal = document.getElementById("proposal");
+const text = document.getElementById("loveText");
+
+function moveNo() {
+  const x = Math.random() * (window.innerWidth - noBtn.offsetWidth);
+  const y = Math.random() * (window.innerHeight - noBtn.offsetHeight);
+  noBtn.style.left = x + "px";
+  noBtn.style.top = y + "px";
+}
+
+// Works on phone + laptop
+noBtn.addEventListener("mouseover", moveNo);
+noBtn.addEventListener("touchstart", moveNo);
+
+// Typing effect
+const originalText = text.innerHTML;
+text.innerHTML = "";
+let i = 0;
+
+function typeEffect() {
+  if (i < originalText.length) {
+    text.innerHTML += originalText.charAt(i);
+    i++;
+    setTimeout(typeEffect, 25);
+  }
+}
+
+yesBtn.addEventListener("click", () => {
+  question.classList.add("hidden");
+  proposal.classList.remove("hidden");
+  typeEffect();
+});
+</script>
+
+</body>
+</html>
